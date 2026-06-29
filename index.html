@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM de Clientes - Yamaha</title>
+  <style>
+    :root{
+      --bg:#f3f6fb;--card:#fff;--text:#14213d;--muted:#64748b;--line:#e2e8f0;
+      --primary:#0047ff;--primary-dark:#0034bd;--shadow:0 12px 35px rgba(15,23,42,.10);
+      --contato:#2563eb;--cadastro:#475569;--aprovado:#ca8a04;--ligacao:#ea580c;--loja:#16a34a;--recusado:#dc2626;--libera:#7c3aed;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+    header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#001b73,#0047ff);color:#fff;padding:18px 18px 16px;box-shadow:var(--shadow)}
+    .top{max-width:1400px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:22px;letter-spacing:-.4px}.subtitle{opacity:.86;margin-top:3px;font-size:13px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;background:#fff;color:#0f2f8f;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+    .btn.primary{background:#0b1220;color:#fff}.btn.danger{background:#fee2e2;color:#991b1b}.btn.small{padding:7px 9px;border-radius:9px;font-size:12px;box-shadow:none}.btn:active{transform:translateY(1px)}
+    main{max-width:1400px;margin:16px auto;padding:0 14px 30px}.metrics{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+    .metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+    .metric b{display:block;font-size:22px}.metric span{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase}
+    .filters{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px;background:#fff;color:var(--text)} textarea{min-height:92px;resize:vertical}
+    .board{display:grid;grid-template-columns:repeat(7, minmax(245px,1fr));gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}.col{background:#eaf0f8;border-radius:18px;padding:10px;min-height:420px;border:1px solid #d8e1ec}
+    .col.dragover{outline:3px solid rgba(0,71,255,.25);background:#dbeafe}.col-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}.col-title{font-size:13px;font-weight:900;display:flex;align-items:center;gap:8px;white-space:nowrap}.dot{width:10px;height:10px;border-radius:99px;display:inline-block}.count{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-weight:900;font-size:12px;color:#334155}
+    .cards{display:flex;flex-direction:column;gap:9px;min-height:340px}.card{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:12px;box-shadow:0 8px 18px rgba(15,23,42,.08);cursor:grab}.card:hover{border-color:#93c5fd;transform:translateY(-1px)}.card:active{cursor:grabbing}.card.dragging{opacity:.45}.name{font-weight:900;font-size:15px;line-height:1.2;color:var(--text)}.mini-info{font-size:12.5px;color:#475569;margin-top:8px;display:grid;gap:5px}.mini-info a{color:#2563eb;text-decoration:none;font-weight:800}.empty{border:1px dashed #cbd5e1;border-radius:14px;padding:18px;text-align:center;color:#64748b;font-size:13px;background:rgba(255,255,255,.45)}
+    dialog{border:0;border-radius:22px;max-width:760px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35);padding:0} dialog::backdrop{background:rgba(15,23,42,.55)}.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font-size:18px}.modal-body{padding:16px 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.full{grid-column:1/-1}.modal-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:12px;background:#f8fafc;font-size:13px}.check input{width:auto}.history{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:150px;overflow:auto;font-size:12px;color:#475569;white-space:pre-wrap}
+    @media(max-width:1100px){.metrics{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:1fr 1fr}.board{grid-template-columns:repeat(7,260px)}}
+    @media(max-width:640px){header{padding:14px}.actions{width:100%}.btn{flex:1}.metrics{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.modal-body{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.board{grid-template-columns:repeat(7,86vw)}h1{font-size:19px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>CRM de Clientes</h1><div class="subtitle">Pipeline: 01 Contato • Cadastro • Aprovado • Ligação • Loja • Recusado • Libera Cred</div></div>
+    <div class="actions"><button class="btn" onclick="openClient()">+ Novo cliente</button><button class="btn" onclick="exportData()">Exportar backup</button><button class="btn" onclick="document.getElementById('importFile').click()">Importar</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+  </div>
+</header>
+<main>
+  <section class="metrics" id="metrics"></section>
+  <section class="filters">
+    <input id="q" placeholder="Pesquisar por nome, telefone, moto ou observação..." oninput="render()">
+    <select id="originFilter" onchange="render()"><option value="">Todas as origens</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Indicação</option><option>Loja</option><option>Site</option><option>Tráfego Pago</option><option>Outros</option></select>
+    <select id="levelFilter" onchange="render()"><option value="">Todos os níveis</option><option>Quente</option><option>Morno</option><option>Frio</option></select>
+    <button class="btn danger" onclick="clearFilters()">Limpar filtros</button>
+  </section>
+  <section class="board" id="board"></section>
+</main>
+
+<dialog id="clientDialog">
+  <form id="clientForm" method="dialog" onsubmit="saveClient(event)">
+    <div class="modal-head"><h2 id="modalTitle">Novo cliente</h2><button type="button" class="btn small" onclick="closeClient()">Fechar</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="id">
+      <label>Nome<input id="name" required placeholder="Nome do cliente"></label>
+      <label>Telefone<input id="phone" placeholder="67999999999"></label>
+      <label>Moto de interesse<input id="bike" placeholder="Ex: Fazer 250, FZ15, Lander"></label>
+      <label>Origem<select id="origin"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Indicação</option><option>Loja</option><option>Site</option><option>Tráfego Pago</option><option>Outros</option></select></label>
+      <label>Etapa<select id="stage"></select></label>
+      <label>Nível<select id="level"><option>Quente</option><option>Morno</option><option>Frio</option></select></label>
+      <label>Entrada<input id="entry" placeholder="Ex: R$ 5.000"></label>
+      <label>Parcela desejada<input id="installment" placeholder="Ex: até R$ 700"></label>
+      <label class="full">Próxima ação<input id="nextAction" placeholder="Ex: ligar amanhã, pedir CPF, chamar para loja"></label>
+      <label class="full">Observações<textarea id="notes" placeholder="Registre tudo sobre a conversa"></textarea></label>
+      <div class="full"><b>Checklist do atendimento</b><div class="checklist" id="checklist"></div></div>
+      <div class="full"><b>Histórico</b><div class="history" id="history"></div></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn danger" id="deleteBtn" onclick="deleteClient()">Excluir</button><button class="btn primary" type="submit">Salvar cliente</button></div>
+  </form>
+</dialog>
+
+<script>
+const STAGES=[
+ {name:'01 CONTATO', color:'var(--contato)'}, {name:'CADASTRO', color:'var(--cadastro)'}, {name:'APROVADO', color:'var(--aprovado)'}, {name:'LIGAÇÃO', color:'var(--ligacao)'}, {name:'LOJA', color:'var(--loja)'}, {name:'RECUSADO', color:'var(--recusado)'}, {name:'LIBERA CRED', color:'var(--libera)'}
+];
+const CHECKS=['Primeiro contato feito','Cadastro completo','CPF/documentos recebidos','Simulação enviada','Cliente aprovado','Ligação realizada','Visita na loja','Direcionado Libera Cred','Pós-venda/indicação'];
+let clients=JSON.parse(localStorage.getItem('crmClientesYamahaV3')||'[]');
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function persist(){try{localStorage.setItem('crmClientesYamahaV3',JSON.stringify(clients))}catch(err){alert('Não foi possível salvar no navegador. Verifique se o armazenamento local está ativado.')}}
+function now(){return new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
+function sanitize(s){return String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function phoneDigits(p){return String(p||'').replace(/\D/g,'')}
+function waLink(p){let d=phoneDigits(p); if(!d)return '#'; if(d.length===11)d='55'+d; if(d.length===10)d='55'+d; return 'https://wa.me/'+d}
+function stageOptions(selected){return STAGES.map(s=>`<option ${s.name===selected?'selected':''}>${s.name}</option>`).join('')}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(); const of=document.getElementById('originFilter').value; const lf=document.getElementById('levelFilter').value;
+ const filtered=clients.filter(c=>{const text=[c.name,c.phone,c.bike,c.notes,c.nextAction].join(' ').toLowerCase(); return (!q||text.includes(q))&&(!of||c.origin===of)&&(!lf||c.level===lf)});
+ renderMetrics(filtered); const board=document.getElementById('board'); board.innerHTML='';
+ STAGES.forEach(st=>{const list=filtered.filter(c=>c.stage===st.name); const col=document.createElement('div'); col.className='col'; col.dataset.stage=st.name; col.innerHTML=`<div class="col-head"><div class="col-title"><span class="dot" style="background:${st.color}"></span>${st.name}</div><span class="count">${list.length}</span></div><div class="cards" id="cards-${st.name.replace(/\W/g,'')}"></div>`; board.appendChild(col); const holder=col.querySelector('.cards'); if(!list.length) holder.innerHTML='<div class="empty">Nenhum cliente nesta etapa</div>'; list.forEach(c=>holder.appendChild(cardEl(c))); col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('dragover')}); col.addEventListener('dragleave',()=>col.classList.remove('dragover')); col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('dragover'); const id=e.dataTransfer.getData('text/plain'); moveClient(id,st.name)}); });
+}
+function renderMetrics(list){const m=document.getElementById('metrics'); m.innerHTML=STAGES.map(st=>`<div class="metric"><span>${st.name}</span><b>${list.filter(c=>c.stage===st.name).length}</b></div>`).join('')}
+function cardEl(c){const el=document.createElement('div'); el.className='card'; el.draggable=true; el.dataset.id=c.id; el.title='Clique para abrir a ficha. Arraste para mover de etapa.'; el.addEventListener('click',()=>openClient(c.id)); el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.id);el.classList.add('dragging')}); el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+ el.innerHTML=`<div class="name">👤 ${sanitize(c.name||'Sem nome')}</div><div class="mini-info"><a onclick="event.stopPropagation()" target="_blank" href="${waLink(c.phone)}">📞 ${sanitize(c.phone||'Sem telefone')}</a><div>🏍️ ${sanitize(c.bike||'Moto não informada')}</div></div>`; return el}
+function levelIcon(l){return l==='Quente'?'🔥':l==='Frio'?'❄️':'🙂'}
+function openClient(id){document.getElementById('clientForm').reset(); document.getElementById('stage').innerHTML=stageOptions('01 CONTATO'); document.getElementById('checklist').innerHTML=CHECKS.map((x,i)=>`<label class="check"><input type="checkbox" id="ck${i}"> ${x}</label>`).join(''); const c=clients.find(x=>x.id===id); document.getElementById('deleteBtn').style.display=c?'inline-block':'none'; document.getElementById('modalTitle').textContent=c?'Editar cliente':'Novo cliente'; if(c){['id','name','phone','bike','origin','stage','level','entry','installment','nextAction','notes'].forEach(k=>document.getElementById(k).value=c[k]||''); (c.checks||[]).forEach((v,i)=>{const ck=document.getElementById('ck'+i); if(ck)ck.checked=!!v}); document.getElementById('history').textContent=(c.history||[]).join('\n'); } else {document.getElementById('id').value=''; document.getElementById('history').textContent='Novo cliente ainda sem histórico.'}
+ document.getElementById('clientDialog').showModal();}
+function closeClient(){document.getElementById('clientDialog').close()}
+function getVal(id){const el=document.getElementById(id); return el ? String(el.value||'').trim() : ''}
+function getSel(id){const el=document.getElementById(id); return el ? el.value : ''}
+function saveClient(e){
+ e.preventDefault();
+ const clientId=getVal('id')||uid();
+ const old=clients.find(c=>c.id===clientId);
+ const checks=CHECKS.map((_,i)=>{const ck=document.getElementById('ck'+i); return ck ? ck.checked : false});
+ const data={
+  id:clientId,
+  name:getVal('name'),
+  phone:getVal('phone'),
+  bike:getVal('bike'),
+  origin:getSel('origin'),
+  stage:getSel('stage')||'01 CONTATO',
+  level:getSel('level')||'Morno',
+  entry:getVal('entry'),
+  installment:getVal('installment'),
+  nextAction:getVal('nextAction'),
+  notes:getVal('notes'),
+  checks,
+  history:old && Array.isArray(old.history) ? [...old.history] : []
+ };
+ if(!data.name){alert('Informe o nome do cliente.'); return;}
+ if(old){
+  if(old.stage!==data.stage) data.history.push(`${now()} - Movido de ${old.stage} para ${data.stage}`);
+  data.history.push(`${now()} - Cadastro atualizado`);
+  clients=clients.map(c=>c.id===clientId?data:c);
+ } else {
+  data.history=[`${now()} - Cliente cadastrado em ${data.stage}`];
+  clients.unshift(data);
+ }
+ persist();
+ closeClient();
+ render();
+}
+function moveClient(id,stage){const c=clients.find(x=>x.id===id); if(!c||c.stage===stage)return; const old=c.stage; c.stage=stage; c.history=c.history||[]; c.history.push(`${now()} - Movido de ${old} para ${stage}`); persist(); render()}
+function deleteClient(){const id=document.getElementById('id').value; if(!id)return; if(confirm('Deseja excluir este cliente?')){clients=clients.filter(c=>c.id!==id); persist(); closeClient(); render();}}
+function clearFilters(){q.value='';originFilter.value='';levelFilter.value='';render()}
+function exportData(){const blob=new Blob([JSON.stringify(clients,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-crm-clientes-yamaha.json'; a.click(); URL.revokeObjectURL(a.href)}
+function importData(ev){const file=ev.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{try{const data=JSON.parse(reader.result); if(!Array.isArray(data))throw new Error(); clients=data; persist(); render(); alert('Backup importado com sucesso.')}catch{alert('Arquivo inválido.')}}; reader.readAsText(file); ev.target.value=''}
+render();
+</script>
+</body>
+</html>
